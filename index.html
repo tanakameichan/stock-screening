@@ -1,145 +1,19 @@
-<html>
+
+<!DOCTYPE html>
+<html lang="ja">
 <head>
-    <meta charset="utf-8">
-    <!-- Google tag (gtag.js) -->
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-6KTKNVVX2C"></script>
-            <script>
-             window.dataLayer = window.dataLayer || [];
-             function gtag(){dataLayer.push(arguments);}
-             gtag('js', new Date());
-              gtag('config', 'G-6KTKNVVX2C');
-            </script>
-
-    <!-- Google AdSense -->
-    <!-- AdSenseから指定されたコードをここに入れます -->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9218186615437479"
-     crossorigin="anonymous"></script>
-     
-    <title>株検索ツール簡易版｜たなかさん家の株式スクリーニングツール</title>
-
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description"
-          content="株価、配当利回り、PER、PBRなどの条件を指定して、株初心者が自分で調べる候補銘柄を絞り込める株式スクリーニングツールです。">
-<!-- OGP設定（SNS・X/Twitterシェア用） -->
-    <meta property="og:site_name" content="たなかさん家の初心者向け株式スクリーニングツール">
-    <meta property="og:title" content="たなかさん家の初心者向け株式スクリーニングツール">
-    <meta property="og:description" content="株初心者が日本株を探す際の候補探しを目的とした株式スクリーニングツールです。株価、配当利回り、PER、PBRなどの条件から銘柄を絞り込めます。">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://tanakameichan.github.io/stock-screening/">
-  
-    <!-- Twitter (X) カード -->
-    <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="たなかさん家の初心者向け株式スクリーニングツール">
-    <meta name="twitter:description" content="株初心者が日本株を探す際の候補探しを目的とした株式スクリーニングツールです。株価、配当利回り、PER、PBRなどの条件から銘柄を絞り込めます。">
-    
-    <link rel="stylesheet" href="../css_js/style.css" type="text/css">
-    <link rel="icon" href="/img/favicon.ico" type="image/x-icon">
-    <script src="../css_js/common.js"></script>
-    
+  <meta charset="UTF-8">
+  <meta http-equiv="refresh" content="0;url=https://tanaka-tools.tanakasan.workers.dev/">
+  <link rel="canonical" href="https://tanaka-tools.tanakasan.workers.dev/">
+  <title>サイト移転のお知らせ</title>
 </head>
-
 <body>
-<header id="header"></header>    <!-- ヘッダーリンク -->
-
-<main class="container">
-
-<nav class="breadcrumb" aria-label="パンくずリスト">
-    <ol>
-        <li><a href="../">ホーム</a></li>
-        <li>株検索ツール簡易版</li>
-    </ol>
-</nav>
-
-    <div id="stock-search">
-      <h3>株検索ツール簡易版（26/11/09更新）</h3>
-        <p>このツールは株初心者が、株を探すにあたり最初の候補を出すのを目的としております。実際に購入する際は企業情報を調べてから購入を心がけてください。</p>
-        <p><strong>1. 条件を設定する</strong>
-        <br>株価、配当利回り、PER、PBRなど、自分が確認したい条件を入力します。</p>
-        <p><strong>2. 条件に合う銘柄を検索する</strong>
-        <br>条件を指定して検索すると、条件に一致した銘柄が表示されます。</p>
-        <p><strong>3. 気になった銘柄を自分で調べる</strong>
-        <br>検索結果だけで投資判断をするのではなく、気になった銘柄について企業の業績、財務状況、配当方針、最新ニュースなどを確認します。</p>
-        
-    <ul class="kome-list">
-        <li>本記事は投資判断の参考情報を提供するものであり、特定の銘柄の購入を推奨するものではありません。投資判断はご自身の責任で行ってください。</li>
-        <li>数値は取得元の更新状況により証券会社の表示と異なる場合があります。投資判断の際は最新情報をご確認ください。</li>
-        <li>このツールは銘柄を自動的に選ぶものではなく、自分で調べる前の候補探しを目的としています。</li>
-        <li>検索結果は投資判断を保証するものではありません。<br>
-            実際に投資を行う場合は、企業の業績や財務状況、<br>
-            最新のニュースなども確認したうえで、ご自身で判断してください。</li>
-    </ul>
-      <div>
-        <label>
-          株価：
-          <input type="number" id="maxPrice" value="5000" step="100">
-          円以下
-        </label>
-      </div>
-
-      <div>
-        <label>
-          配当利回り：
-          <input type="number" id="minDividend" value="3" step="0.1">
-          %以上
-        </label>
-      </div>
-
-      <div>
-        <label>
-          PER：
-          <input type="number" id="maxPER" value="15" step="0.1">
-          以下
-        </label>
-      </div>
-
-      <div>
-        <label>
-          PBR：
-          <input type="number" id="maxPBR" value="1" step="0.1">
-          以下
-        </label>
-      </div>
-
-      <br>
-
-      <button id="searchButton" onclick="searchStocks()" disabled>読み込み中...</button>
-
-      <div id="result"></div>
-
-    </div>
-
-    <!-- スクリーニングツールの解説・活用ガイド（AdSense対策・SEO用） -->
-    <section class="tool-guide" style="margin-top: 3rem; padding: 2rem; background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; line-height: 1.8;">
-      <h2 style="font-size: 1.4rem; color: #1e3a8a; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.5rem; margin-top: 0;">当スクリーニングツールの活用ガイドと指標の見方</h2>
-      <p style="font-size: 0.95rem; color: #334155;">当ツールは、株価、配当利回り、PER、PBRなどの条件を指定して、多くの銘柄の中から自分で調べる候補を絞り込むためのツールです。ここでは、検索に使用している主な財務指標の意味と、銘柄を調べる際に確認しておきたいポイントを解説します。</p>
-
-      <h3 style="font-size: 1.1rem; color: #1e3a8a; margin-top: 1.5rem; margin-bottom: 0.5rem;">1. 配当利回り（%）</h3>
-      <p style="font-size: 0.95rem; color: #334155;">1株あたりの年間予想配当金を、現在の株価で割って算出される指標です。数値が高いほど、投資額に対して多くの配当を受け取ることができます。</p>
-      <ul style="font-size: 0.95rem; color: #334155; padding-left: 1.2rem;">
-        <li><strong>活用の視点:</strong>配当利回りが高い銘柄を探す場合に利用できます。ただし、利回りが高いという理由だけで判断するのではなく、業績や配当性向、過去の配当推移なども確認することが重要です。</li>
-      </ul>
-
-      <h3 style="font-size: 1.1rem; color: #1e3a8a; margin-top: 1.5rem; margin-bottom: 0.5rem;">2. PER（株価収益率）</h3>
-      <p style="font-size: 0.95rem; color: #334155;">現在の株価が「1株あたりの純利益（EPS）」の何倍まで買われているかを示す指標です。企業の「稼ぐ力」に対して株価が割安か割高かを測ります。</p>
-      <ul style="font-size: 0.95rem; color: #334155; padding-left: 1.2rem;">
-        <li><strong>活用の視点:</strong>PERが低い銘柄を探す際に利用できます。ただし、PERだけで割安・割高を判断することはできないため、同業他社との比較や、企業の業績・成長性なども確認する必要があります。</li>
-      </ul>
-
-      <h3 style="font-size: 1.1rem; color: #1e3a8a; margin-top: 1.5rem; margin-bottom: 0.5rem;">3. PBR（株価純資産倍率）</h3>
-      <p style="font-size: 0.95rem; color: #334155;">現在の株価が「1株あたりの純資産（BPS）」の何倍かを示す指標です。会社が解散した場合に株主に残る価値（解散価値）に対して、株価がどう評価されているかを表します。</p>
-      <ul style="font-size: 0.95rem; color: #334155; padding-left: 1.2rem;">
-        <li><strong>活用の視点:</strong>PBRが1倍を下回る銘柄を候補として探す際に利用できます。ただし、PBRが低いことだけで割安と判断せず、企業の収益性や財務状況なども確認することが重要です。</li>
-      </ul>
-
-      <h3 style="font-size: 1.1rem; color: #1e3a8a; margin-top: 1.5rem; margin-bottom: 0.5rem;">4. 効率的なスクリーニングのコツ</h3>
-      <p style="font-size: 0.95rem; color: #334155;">単一の指標だけで判断せず、「配当利回り3%以上 × PER15倍以下 × PBR1.0倍以下」のように複数の条件を組み合わせることで、自分が確認したい条件に合う銘柄を効率よく絞り込むことができます。ただし、検索結果だけで企業の良し悪しを判断するのではなく、絞り込んだ銘柄について業績や財務状況などを確認することが重要です。</p>
-    </section>
-    
-</main>
-
-
-<footer id="footer"></footer>    <!-- フッターリンク -->
-
-    <script src="../css_js/js_screening.js"></script>
+  <h1>サイトを移転しました</h1>
+  <p>新しいサイトへ自動的に移動します。</p>
+  <p>移動しない場合は
+    <a href="https://tanaka-tools.tanakasan.workers.dev/stock-screening/">
+      こちらをクリックしてください。
+    </a>
+  </p>
 </body>
 </html>
